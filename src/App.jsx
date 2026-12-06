@@ -164,7 +164,8 @@ function App() {
       item.location.toLowerCase().includes(search.toLowerCase());
 
     const matchesCategory =
-      category === "All Items" || item.status === category;
+      category === "All Items" ||
+String(item.status).trim().toLowerCase() === category.toLowerCase();
 
     const isNotClaimed = item.status !== "Claimed";
 
@@ -487,7 +488,7 @@ if (lostError) {
                 <p>📍 {item.location}</p>
                 <p>📅 {item.date || "Date not specified"}</p>
                 <p>{item.description}</p>
-                {item.status === "Found" && (
+                {String(item.status).trim().toLowerCase() === "found" && (
   <button
     onClick={() => setClaimItem(item)}
     style={{
@@ -500,7 +501,7 @@ if (lostError) {
       marginTop: "10px"
     }}
   >
-    Claim Item
+    Claim Request
   </button>
 )}
                 {items.some((otherItem) =>
